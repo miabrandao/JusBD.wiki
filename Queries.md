@@ -54,7 +54,16 @@ DELIMITER ;
 
 # Consulta 1
 
-consulta aqui...
+select distinct(cargo) as Cargo, DSCsubsídio_dec as Salário_Base,  DSCtotal_Rendimentos_dec as Rendimentos_Totais, Rendimento_Líquido_dec
+from contracheque
+where 
+	cargo is not null
+    and cargo <> ''
+    and DSCsubsídio > 0
+    and DSCsubsídio_dec is not null
+    and DSCtotal_Rendimentos_dec is not null
+    and Rendimento_Líquido_dec is not null
+order by 4 ASC;
 
 # Consulta 2
 
