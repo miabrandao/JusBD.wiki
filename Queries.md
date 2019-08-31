@@ -1,2 +1,54 @@
-Welcome to the JusBD wiki!
+#Procedure para popular a tabela RedeSocial:
 
+DELIMITER $$
+
+CREATE PROCEDURE sp_insereRede(IN idLotacao INT)
+BEGIN
+
+	INSERT INTO redesocial
+	(	magistrado_id1,
+		cargo_id1,
+		lotacao_origem_id1,
+		magistrado_id2,
+		cargo_id2,
+		lotacao_origem_id2
+	)
+	SELECT 
+		c1.id as magistrado_id1,
+		c1.cargo_origem_id as cargo_origem_id1,
+		c1.lotacao_origem_id as lotacao_origem_id1,
+		c2.id as magistrado_id2,
+		c2.cargo_origem_id as cargo_origem_id2,
+		c2.lotacao_origem_id as lotacao_origem_id2
+	FROM 
+		dados_cadastrais c1
+	INNER JOIN 
+		dados_cadastrais c2 
+		ON (c1.tribunal_referente_id=c2.tribunal_referente_id 
+			and c1.id <> c2.id)
+	WHERE 
+    c1.lotacao_origem_id = c2.lotacao_origem_id
+    and c1.Lotação_Origem <> 'Magistrado Inativo'
+    and c2.Lotação_Origem <> 'Magistrado Inativo'
+	and c1.lotacao_origem_id = idLotacao;
+
+END $$
+
+DELIMITER $$
+ 
+CREATE PROCEDURE sp_insereRedeFor()
+BEGIN
+	DECLARE ids INT;
+    
+    set ids = 1;
+    
+	WHILE ids <= 15463 DO
+		call sp_insereRede(ids);
+        SET ids = ids + 1;
+	END WHILE;
+    
+END $$
+
+DELIMITER ;
+
+DELIMITER ;
