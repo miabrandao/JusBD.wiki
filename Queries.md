@@ -1,4 +1,4 @@
-#Procedure para popular a tabela RedeSocial:
+# Procedure para popular a tabela RedeSocial:
 
 DELIMITER $$
 
@@ -33,7 +33,9 @@ BEGIN
 	and c1.lotacao_origem_id = idLotacao;
 
 END $$
+DELIMITER ;
 
+# Procedure auxiliar para a inserção das linhas na tabela RedeSocial:
 DELIMITER $$
  
 CREATE PROCEDURE sp_insereRedeFor()
@@ -48,7 +50,4 @@ BEGIN
 	END WHILE;
     
 END $$
-
-DELIMITER ;
-
 DELIMITER ;
