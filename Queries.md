@@ -69,4 +69,14 @@ WHERE
   Rendimento_Líquido_dec is not null  
 ORDER BY 4 ASC; 
 
-# Consulta 2 - 
+# Consulta 2 -  PIB (Produto Interno Bruto) versus despesas com o PJ (Poder Judiciário) porregi ̃ao brasileira no período de 2004 até 2017.
+
+SELECT  
+  desc_uf as Regiao, pib as PIB, dpj as Despesas_PJ
+FROM  
+  estatisticas_poder_judiciario
+WHERE  
+  desc_uf IN ('Nordeste', 'Norte', 'Sudeste', 'Centro-Oeste', 'Sul')
+  AND ano BETWEEN 2004 AND 2017
+GROUP BY desc_uf
+ORDER BY pib DESC;
