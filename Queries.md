@@ -69,3 +69,4 @@ WHERE
   Rendimento_Líquido_dec is not null  
 ORDER BY 4 ASC; 
 
+# Consulta 2 - 
