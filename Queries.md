@@ -54,7 +54,7 @@ DELIMITER ;
 
 # Consulta 1 - Relação de cargos e seus respectivos salarios base, rendimentos totais e rendimentos líquidos:
 
-SELECT 
+`SELECT  
   distinct(cargo) as Cargo,  
   DSCsubsídio_dec as Salário_Base,  
   DSCtotal_Rendimentos_dec as Rendimentos_Totais,  
@@ -67,5 +67,5 @@ WHERE
   DSCsubsídio_dec is not null and  
   DSCtotal_Rendimentos_dec is not null and  
   Rendimento_Líquido_dec is not null  
-ORDER BY 4 ASC;  
+ORDER BY 4 ASC;  `
 
